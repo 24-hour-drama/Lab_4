@@ -1,17 +1,19 @@
 ﻿using Library;
 using Library.Lab2;
+using Library.Lab3;
+using Library.Lab4;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Numerics;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using Library.Lab3;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace Forms1
 {
@@ -130,6 +132,8 @@ namespace Forms1
             };
             el.BeginAnimation(OpacityProperty, anim);
         }
+
+        #region
 
         // ----------------Циклы------------------//
 
@@ -606,6 +610,302 @@ namespace Forms1
                     return null;
             }
         }
+
+        #endregion fff
+
+        #region
+
+        /* =================================== Лаб 4 ====================================*/
+
+        private void BtnBuildByNumber_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!int.TryParse(txtVarCount.Text, out int n) || n < 0 || n > 10)
+                {
+                    MessageBox.Show("Введите корректное число переменных (от 0 до 10).",
+                        "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                if (!BigInteger.TryParse(txtFuncNumber.Text, out BigInteger num) || num < 0)
+                {
+                    MessageBox.Show("Введите корректный номер функции (неотрицательное целое).",
+                        "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                // Имена переменных: p, q, r, s, t, u, v, w...
+                string[] varNames = GenerateVariableNames(n);
+                lblVarNames.Text = string.Join(", ", varNames);
+
+                var func = BooleanFunction.FromNumber(n, num, varNames);
+                DisplayTruthTable(dgTruthNumber, func);
+                DisplayDnfCnf(func, txtDnfNumber, txtCnfNumber, lblDnfCostNumber, lblCnfCostNumber);
+
+                lblComplexityNumber.Text = $"Сложность построения таблицы истинности — O(2ⁿ). " +
+                    $"При n = {n} построено {1 << n} наборов.";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка построения",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void BtnPresetNumber_Click(object sender, RoutedEventArgs e)
+        {
+            txtVarCount.Text = "3";
+            txtFuncNumber.Text = "11";
+            BtnBuildByNumber_Click(sender, e);
+        }
+        private void BtnCopyDnfNumber_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(txtDnfNumber.Text))
+                Clipboard.SetText(txtDnfNumber.Text);
+        }
+        private void BtnCopyCnfNumber_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(txtCnfNumber.Text))
+                Clipboard.SetText(txtCnfNumber.Text);
+        }
+        
+        private void BtnEvaluateFormula_Click(object sender, RoutedEventArgs e)
+        {
+            lblFormulaError.Text = "";
+            lblFormulaVars.Text = "Переменные: —";
+            try
+            {
+                string formula = txtFormula.Text.Trim();
+                if (string.IsNullOrEmpty(formula))
+                {
+                    lblFormulaError.Text = "Введите формулу.";
+                    return;
+                }
+                var func = FormulaEvaluator.EvaluateFormula(formula);
+                lblFormulaVars.Text = "Переменные: " + string.Join(", ", func.VariableNames);
+
+                DisplayTruthTable(dgTruthFormula, func);
+                DisplayDnfCnf(func, txtDnfFormula, txtCnfFormula, lblDnfCostFormula, lblCnfCostFormula);
+
+                lblComplexityFormula.Text = $"Сложность — O(2ⁿ), где n = {func.VariableCount} " +
+                    $"— число переменных формулы. Построено {1 << func.VariableCount} наборов.";
+            }
+            catch (FormatException ex)
+            {
+                lblFormulaError.Text = $"Синтаксическая ошибка: {ex.Message}";
+            }
+            catch (Exception ex)
+            {
+                lblFormulaError.Text = $"Ошибка: {ex.Message}";
+            }
+
+        }
+
+        private void BtnPresetFormula_Click(object sender, RoutedEventArgs e)
+        {
+            txtFormula.Text = "(p | q) -> r";
+            BtnEvaluateFormula_Click(sender, e);
+        }
+
+        private void BtnCopyDnfFormula_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(txtDnfFormula.Text))
+                Clipboard.SetText(txtDnfFormula.Text);
+        }
+
+        private void BtnCopyCnfFormula_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(txtCnfFormula.Text))
+                Clipboard.SetText(txtCnfFormula.Text);
+        }
+
+        private void BtnCompare_Click(object sender, RoutedEventArgs e)
+        {
+            lblEquivIndicator.Background = System.Windows.Media.Brushes.Gray;
+            lblEquivAnswer.Text = "— вычисление...";
+            lblCounterexample.Text = "";
+            try
+            {
+                var f1 = ParseFunctionFromUI(cmbInputType1, txtFunc1.Text.Trim(), "Функция 1");
+                var f2 = ParseFunctionFromUI(cmbInputType2, txtFunc2.Text.Trim(), "Функция 2");
+
+                // Приводим к общему набору переменных (объединение)
+                var commonVars = UnionVariables(f1.VariableNames, f2.VariableNames);
+                f1 = AlignVariables(f1, commonVars);
+                f2 = AlignVariables(f2, commonVars);
+
+                var result = f1.CheckEquivalence(f2);
+
+                DisplayTruthTable(dgTruthCompare1, f1);
+                DisplayTruthTable(dgTruthCompare2, f2);
+
+                if (result.AreEquivalent)
+                {
+                    lblEquivIndicator.Background = System.Windows.Media.Brushes.LimeGreen;
+                    lblEquivAnswer.Text = "Функции эквивалентны ✓";
+                    lblCounterexample.Text = "Контр-слова нет — таблицы истинности совпадают на всех наборах.";
+                }
+                else
+                {
+                    lblEquivIndicator.Background = System.Windows.Media.Brushes.Red;
+                    lblEquivAnswer.Text = "Функции НЕ эквивалентны ✗";
+                    // Формируем контр-слово
+                    string counter = "Первый различающий набор (контр-слово): t = " + result.CounterexampleIndex + ", ";
+                    for (int i = 0; i < commonVars.Length; i++)
+                    {
+                        counter += $"{commonVars[i]} = {(result.CounterexampleAssignment[i] ? 1 : 0)}";
+                        if (i < commonVars.Length - 1) counter += ", ";
+                    }
+                    lblCounterexample.Text = counter;
+                }
+            }
+            catch (Exception ex)
+            {
+                lblEquivIndicator.Background = System.Windows.Media.Brushes.Red;
+                lblEquivAnswer.Text = "Ошибка";
+                lblCounterexample.Text = ex.Message;
+            }
+        }
+
+        private void BtnPresetCompare_Click(object sender, RoutedEventArgs e)
+        {
+            cmbInputType1.SelectedIndex = 0; // Формула
+            txtFunc1.Text = "(p & q) | (p & !q)";
+            cmbInputType2.SelectedIndex = 0;
+            txtFunc2.Text = "p";
+            BtnCompare_Click(sender, e);
+        }
+        private BooleanFunction ParseFunctionFromUI(ComboBox typeCombo, string input, string label)
+        {
+            string mode = (typeCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? "Formula";
+            if (mode == "Formula")
+            {
+                if (string.IsNullOrWhiteSpace(input))
+                    throw new ArgumentException($"{label}: введите формулу.");
+                return FormulaEvaluator.EvaluateFormula(input);
+            }
+            else
+            {
+                
+                return ParseNumberModeInput(input, label);
+            }
+        }
+
+        private BooleanFunction ParseNumberModeInput(string input, string label)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                throw new ArgumentException($"{label}: введите данные.");
+            var parts = input.Split(',').Select(s => s.Trim()).ToArray();
+            if (parts.Length < 2)
+                throw new ArgumentException($"{label}: формат 'n, v1, v2, ..., num=число'.");
+            if (!int.TryParse(parts[0], out int n))
+                throw new ArgumentException($"{label}: первое значение должно быть числом n.");
+            int numIdx = -1;
+            for (int i = 1; i < parts.Length; i++)
+            {
+                if (parts[i].StartsWith("num=", StringComparison.OrdinalIgnoreCase))
+                {
+                    numIdx = i;
+                    break;
+                }
+            }
+            if (numIdx < 0)
+                throw new ArgumentException($"{label}: не найдено 'num=число'.");
+            if (!BigInteger.TryParse(parts[numIdx].Substring(4).Trim(), out BigInteger num))
+                throw new ArgumentException($"{label}: некорректный номер.");
+            var varNames = parts.Skip(1).Take(numIdx - 1).ToArray();
+            if (varNames.Length != n)
+                throw new ArgumentException($"{label}: число имён ({varNames.Length}) не совпадает с n ({n}).");
+            return BooleanFunction.FromNumber(n, num, varNames);
+        }
+        /// <summary>
+        /// Генериратор имен переменных
+        /// </summary>
+        private string[] GenerateVariableNames(int n)
+        {
+            string[] letters = { "p", "q", "r", "s", "t", "u", "v", "w", "x", "y" };
+            var names = new string[n];
+            for (int i = 0; i < n; i++)
+                names[i] = i < letters.Length ? letters[i] : $"x{i}";
+            return names;
+        }
+        /// <summary>
+        /// Заполняет DataGrid таблицей истинности.
+        /// </summary>
+        private void DisplayTruthTable(DataGrid dg, BooleanFunction func)
+        {
+            var rows = new List<TruthTableRow>();
+            foreach (var (index, assignment, value) in func.GetTruthTable())
+            {
+                string assignmentText = string.Join("", assignment.Select(b => b ? "1" : "0"));
+                rows.Add(new TruthTableRow
+                {
+                    Index = index,
+                    AssignmentText = assignmentText,
+                    ValueText = value ? "1" : "0"
+                });
+            }
+            dg.ItemsSource = rows;
+        }
+        /// <summary>
+        /// Отображает ДНФ, КНФ и их стоимость.
+        /// </summary>
+        private void DisplayDnfCnf(BooleanFunction func,
+            TextBox txtDnf, TextBox txtCnf,
+            TextBlock lblDnfCost, TextBlock lblCnfCost)
+        {
+            txtDnf.Text = func.ToDNF();
+            txtCnf.Text = func.ToCNF();
+            var dnfCost = func.GetDNFCost();
+            var cnfCost = func.GetCNFCost();
+            lblDnfCost.Text = $"Литералов: {dnfCost.Literals}   Конъюнктов: {dnfCost.Terms}";
+            lblCnfCost.Text = $"Литералов: {cnfCost.Literals}   Дизъюнктов: {cnfCost.Clauses}";
+        }
+
+        /// <summary>
+        /// Объединяет два набора имён переменных (для сравнения функций с разными сигнатурами).
+        /// </summary>
+        private string[] UnionVariables(string[] a, string[] b)
+        {
+            var set = new System.Collections.Generic.HashSet<string>(a);
+            foreach (var v in b) set.Add(v);
+            return set.ToArray();
+        }
+
+        /// <summary>
+        /// Перестраивает функцию под новый порядок переменных.
+        /// </summary>
+        /// <summary>
+        /// Перестраивает функцию под новый порядок переменных.
+        /// </summary>
+        private BooleanFunction AlignVariables(BooleanFunction func, string[] newVars)
+        {
+            if (func.VariableNames.SequenceEqual(newVars)) return func;
+
+            int oldN = func.VariableCount;
+            int newN = newVars.Length;
+            int newSize = 1 << newN;
+            bool[] newValues = new bool[newSize];
+
+            // Для каждого нового набора находим соответствующий старый
+            for (int t = 0; t < newSize; t++)
+            {
+                // Раскладываем t по newVars
+                var dict = new Dictionary<string, bool>();
+                for (int i = 0; i < newN; i++)
+                    dict[newVars[i]] = (t & (1 << (newN - 1 - i))) != 0;
+
+                // Находим индекс в старой функции
+                int oldIndex = 0;
+                for (int i = 0; i < oldN; i++)
+                {
+                    bool bit = dict.ContainsKey(func.VariableNames[i]) && dict[func.VariableNames[i]];
+                    if (bit) oldIndex |= (1 << (oldN - 1 - i));
+                }
+                newValues[t] = func.Values[oldIndex];
+            }
+            return new BooleanFunction(newN, newVars, newValues);
+        }
+
+        #endregion fff
 
         #region
         // -----------------НОЧНИК-----------------
@@ -1439,5 +1739,15 @@ namespace Forms1
     {
         public int Index { get; set; }
         public int Value { get; set; }
+    }
+
+    /// <summary>
+    /// Строка таблицы истинности для привязки к DataGrid.
+    /// </summary>
+    public class TruthTableRow
+    {
+        public int Index { get; set; }
+        public string AssignmentText { get; set; }
+        public string ValueText { get; set; }
     }
 }

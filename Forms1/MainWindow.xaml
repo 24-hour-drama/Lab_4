@@ -790,9 +790,9 @@
                                          BorderBrush="#3333FF" VerticalContentAlignment="Center"/>
 
                                             <Button Grid.Column="4" Content="Построить" x:Name="btnBuildByNumber"
-                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnBuildByNumber_Click"/>
                                             <Button Grid.Column="5" Content="▶ Пресет n=3, num=11"
-                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnPresetNumber_Click"/>
                                         </Grid>
                                         <TextBlock Text="Пояснение: двоичная запись номера имеет длину 2^n; t-й бит задаёт значение f(t)."
                                        FontSize="12" FontStyle="Italic" Foreground="#555" Margin="0,6,0,0"/>
@@ -853,7 +853,7 @@
                                                     <TextBlock x:Name="lblDnfCostNumber" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfNumber"
-                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}" Click="BtnCopyDnfNumber_Click"/>
                                                 </StackPanel>
                                             </Border>
 
@@ -868,7 +868,7 @@
                                                     <TextBlock x:Name="lblCnfCostNumber" Text="Литералов: —   Дизъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfNumber"
-                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}" Click="BtnCopyCnfNumber_Click"/>
                                                 </StackPanel>
                                             </Border>
                                         </Grid>
@@ -908,9 +908,9 @@
                                          FontFamily="Consolas" FontSize="14"/>
                                             <Button Grid.Column="1" Content="Разобрать и вычислить"
                                         x:Name="btnEvaluateFormula" Margin="10,0,0,0"
-                                        Style="{StaticResource AnimatedButton}"/>
+                                        Style="{StaticResource AnimatedButton}" Click="BtnEvaluateFormula_Click"/>
                                             <Button Grid.Column="2" Content="▶ Пресет (p∨q)→r"
-                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnPresetFormula_Click"/>
                                         </Grid>
 
                                         <!-- Пояснение операторов -->
@@ -978,7 +978,7 @@
                                                     <TextBlock x:Name="lblDnfCostFormula" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfFormula"
-                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnCopyDnfFormula_Click"/>
                                                 </StackPanel>
                                             </Border>
 
@@ -993,7 +993,7 @@
                                                     <TextBlock x:Name="lblCnfCostFormula" Text="Литералов: —   Дизъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfFormula"
-                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnCopyCnfFormula_Click"/>
                                                 </StackPanel>
                                             </Border>
                                         </Grid>
@@ -1070,9 +1070,9 @@
                                         <!-- Кнопки -->
                                         <StackPanel Orientation="Horizontal">
                                             <Button Content="Эквивалентны?" x:Name="btnCompare"
-                                        Style="{StaticResource AnimatedButton}"/>
+                                        Style="{StaticResource AnimatedButton}"  Click="BtnCompare_Click"/>
                                             <Button Content="▶ Пресет: (p∧q)∨(p∧¬q) = p"
-                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnPresetCompare_Click"/>
                                         </StackPanel>
 
                                         <TextBlock Text="Для режима «По номеру» введите num и укажите переменные через запятую в поле ввода (например: 3, p, q, r, num=11)."
