@@ -729,6 +729,427 @@
 
             </TabItem>
 
+            <!-- ============== ВКЛАДКА 4: ЛОГИЧЕСКИЕ ФУНКЦИИ ============== -->
+            <TabItem Header="Логические функции">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="#3333FF" BorderThickness="2"
+                Padding="5" Margin="0,0,0,10" Background="#E6E6FA"
+                Style="{StaticResource Card}">
+                        <TextBlock Text="Логические функции: таблица истинности, ДНФ и КНФ"
+                       HorizontalAlignment="Center" FontSize="22" FontWeight="Bold"/>
+                    </Border>
+
+                    <TabControl Grid.Row="1"
+                    Style="{StaticResource AnimatedTabControl}"
+                    Background="Transparent" BorderThickness="0">
+                        <TabControl.Resources>
+                            <Style TargetType="TabItem" BasedOn="{StaticResource AnimatedTabItem}"/>
+                            <Style x:Key="SectionHeader" TargetType="Border">
+                                <Setter Property="BorderBrush" Value="#3333FF"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="Background" Value="#E6E6FA"/>
+                                <Setter Property="Padding" Value="6"/>
+                                <Setter Property="Margin" Value="0,0,0,5"/>
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </TabControl.Resources>
+
+                        <TabItem Header="По номеру">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Ввод: n и num -->
+                                <Border Grid.Row="0" Style="{StaticResource SectionHeader}">
+                                    <StackPanel>
+                                        <TextBlock Text="Задание функции по номеру" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="200"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" Text="Переменных n:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBox x:Name="txtVarCount" Grid.Column="1" Text="3" Height="26"
+                                         BorderBrush="#3333FF" VerticalContentAlignment="Center"/>
+
+                                            <TextBlock Grid.Column="2" Text="Номер num:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                                            <TextBox x:Name="txtFuncNumber" Grid.Column="3" Text="11" Height="26"
+                                         BorderBrush="#3333FF" VerticalContentAlignment="Center"/>
+
+                                            <Button Grid.Column="4" Content="Построить" x:Name="btnBuildByNumber"
+                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                            <Button Grid.Column="5" Content="▶ Пресет n=3, num=11"
+                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        </Grid>
+                                        <TextBlock Text="Пояснение: двоичная запись номера имеет длину 2^n; t-й бит задаёт значение f(t)."
+                                       FontSize="12" FontStyle="Italic" Foreground="#555" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Подсказка по переменным -->
+                                <Border Grid.Row="1" BorderBrush="#3333FF" BorderThickness="1"
+                            Background="#F0F8FF" CornerRadius="6" Padding="6" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Имена переменных:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="lblVarNames" Text="p, q, r" FontFamily="Consolas"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                                        <TextBlock Text="  (x₁ — старший бит; набор t = x₁x₂…xₙ)"
+                                       FontStyle="Italic" Foreground="#555" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Результаты -->
+                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel>
+                                        <!-- Таблица истинности -->
+                                        <Border BorderBrush="#3333FF" BorderThickness="1" Background="White"
+                                    Padding="6" CornerRadius="6" Margin="0,0,0,5"
+                                    Style="{StaticResource Card}">
+                                            <StackPanel>
+                                                <TextBlock Text="Таблица истинности:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                <DataGrid x:Name="dgTruthNumber" AutoGenerateColumns="False"
+                                              CanUserAddRows="False" IsReadOnly="True"
+                                              MaxHeight="260" HeadersVisibility="Column"
+                                              BorderBrush="Transparent"
+                                              RowBackground="White" AlternatingRowBackground="#F0F8FF">
+                                                    <DataGrid.Columns>
+                                                        <DataGridTextColumn Header="t" Binding="{Binding Index}" Width="60"/>
+                                                        <DataGridTextColumn Header="Набор" Binding="{Binding AssignmentText}" Width="2*"/>
+                                                        <DataGridTextColumn Header="f(t)" Binding="{Binding ValueText}" Width="*"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- ДНФ / КНФ + стоимость -->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" BorderBrush="#3333FF" BorderThickness="1"
+                                        Background="#F0F8FF" Padding="6" CornerRadius="6"
+                                        Margin="0,0,3,0" Style="{StaticResource Card}">
+                                                <StackPanel>
+                                                    <TextBlock Text="ДНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtDnfNumber" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock x:Name="lblDnfCostNumber" Text="Литералов: —   Конъюнктов: —"
+                                                   FontSize="12" Margin="0,4,0,0"/>
+                                                    <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfNumber"
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Grid.Column="1" BorderBrush="#3333FF" BorderThickness="1"
+                                        Background="#F0F8FF" Padding="6" CornerRadius="6"
+                                        Margin="3,0,0,0" Style="{StaticResource Card}">
+                                                <StackPanel>
+                                                    <TextBlock Text="КНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtCnfNumber" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock x:Name="lblCnfCostNumber" Text="Литералов: —   Дизъюнктов: —"
+                                                   FontSize="12" Margin="0,4,0,0"/>
+                                                    <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfNumber"
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <!-- Предупреждение о сложности -->
+                                        <Border BorderBrush="#CC9900" BorderThickness="1" Background="#FFF8E1"
+                                    Padding="6" CornerRadius="6" Margin="0,5,0,0">
+                                            <TextBlock x:Name="lblComplexityNumber"
+                                           Text="Сложность построения таблицы истинности — O(2ⁿ). При n ≥ 15 построение может занять значительное время."
+                                           FontSize="12" TextWrapping="Wrap" Foreground="#8A6D00"/>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="По формуле">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Ввод формулы -->
+                                <Border Grid.Row="0" Style="{StaticResource SectionHeader}">
+                                    <StackPanel>
+                                        <TextBlock Text="Задание функции формулой" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="txtFormula" Grid.Column="0" Text="(p | q) -> r"
+                                         Height="30" BorderBrush="#3333FF" VerticalContentAlignment="Center"
+                                         FontFamily="Consolas" FontSize="14"/>
+                                            <Button Grid.Column="1" Content="Разобрать и вычислить"
+                                        x:Name="btnEvaluateFormula" Margin="10,0,0,0"
+                                        Style="{StaticResource AnimatedButton}"/>
+                                            <Button Grid.Column="2" Content="▶ Пресет (p∨q)→r"
+                                        Margin="8,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        </Grid>
+
+                                        <!-- Пояснение операторов -->
+                                        <TextBlock Text="Операции:" FontSize="12" FontWeight="Bold" Margin="0,8,0,2"/>
+                                        <TextBlock FontSize="12" Foreground="#333" TextWrapping="Wrap">
+                                <Run Text="!/not — отрицание (¬),  " FontWeight="Bold"/>
+                                <Run Text="&amp;/and — конъюнкция (∧),  " FontWeight="Bold"/>
+                                <Run Text="|/or — дизъюнкция (∨),  " FontWeight="Bold"/>
+                                <Run Text="^ — сложение по модулю два (⊕),  " FontWeight="Bold"/>
+                                <Run Text="-&gt; — импликация (→),  " FontWeight="Bold"/>
+                                <Run Text="= — эквивалентность (↔)" FontWeight="Bold"/>
+                                        </TextBlock>
+                                        <TextBlock Text="Расширенные операции разворачиваются в базис переписывающими правилами:  A→B ≡ ¬A∨B,  A⊕B ≡ (A∧¬B)∨(¬A∧B),  A=B ≡ (A∧B)∨(¬A∧¬B)."
+                                       FontSize="12" FontStyle="Italic" Foreground="#555" Margin="0,4,0,0"
+                                       TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Сообщение об ошибке/переменных -->
+                                <Border Grid.Row="1" BorderBrush="#3333FF" BorderThickness="1"
+                            Background="#F0F8FF" CornerRadius="6" Padding="6" Margin="0,0,0,5">
+                                    <StackPanel>
+                                        <TextBlock x:Name="lblFormulaVars" Text="Переменные: —" FontFamily="Consolas" FontSize="13"/>
+                                        <TextBlock x:Name="lblFormulaError" Text="" Foreground="#CC0000"
+                                       FontSize="12" FontWeight="Bold" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Результаты -->
+                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel>
+                                        <Border BorderBrush="#3333FF" BorderThickness="1" Background="White"
+                                    Padding="6" CornerRadius="6" Margin="0,0,0,5" Style="{StaticResource Card}">
+                                            <StackPanel>
+                                                <TextBlock Text="Таблица истинности:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                <DataGrid x:Name="dgTruthFormula" AutoGenerateColumns="False"
+                                              CanUserAddRows="False" IsReadOnly="True"
+                                              MaxHeight="260" HeadersVisibility="Column"
+                                              BorderBrush="Transparent"
+                                              RowBackground="White" AlternatingRowBackground="#F0F8FF">
+                                                    <DataGrid.Columns>
+                                                        <DataGridTextColumn Header="t" Binding="{Binding Index}" Width="60"/>
+                                                        <DataGridTextColumn Header="Набор" Binding="{Binding AssignmentText}" Width="2*"/>
+                                                        <DataGridTextColumn Header="f(t)" Binding="{Binding ValueText}" Width="*"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Grid.Column="0" BorderBrush="#3333FF" BorderThickness="1"
+                                        Background="#F0F8FF" Padding="6" CornerRadius="6"
+                                        Margin="0,0,3,0" Style="{StaticResource Card}">
+                                                <StackPanel>
+                                                    <TextBlock Text="ДНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtDnfFormula" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock x:Name="lblDnfCostFormula" Text="Литералов: —   Конъюнктов: —"
+                                                   FontSize="12" Margin="0,4,0,0"/>
+                                                    <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfFormula"
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Grid.Column="1" BorderBrush="#3333FF" BorderThickness="1"
+                                        Background="#F0F8FF" Padding="6" CornerRadius="6"
+                                        Margin="3,0,0,0" Style="{StaticResource Card}">
+                                                <StackPanel>
+                                                    <TextBlock Text="КНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtCnfFormula" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock x:Name="lblCnfCostFormula" Text="Литералов: —   Дизъюнктов: —"
+                                                   FontSize="12" Margin="0,4,0,0"/>
+                                                    <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfFormula"
+                                                Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <Border BorderBrush="#CC9900" BorderThickness="1" Background="#FFF8E1"
+                                    Padding="6" CornerRadius="6" Margin="0,5,0,0">
+                                            <TextBlock x:Name="lblComplexityFormula"
+                                           Text="Сложность — O(2ⁿ), где n — число переменных формулы."
+                                           FontSize="12" TextWrapping="Wrap" Foreground="#8A6D00"/>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Сравнение">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Ввод двух функций -->
+                                <Border Grid.Row="0" Style="{StaticResource SectionHeader}">
+                                    <StackPanel>
+                                        <TextBlock Text="Проверка эквивалентности двух функций"
+                                       FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+
+                                        <!-- Функция 1 -->
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="100"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Функция 1:"
+                                           VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
+                                            <ComboBox x:Name="cmbInputType1" Grid.Column="1" Height="26"
+                                          BorderBrush="#3333FF" SelectedIndex="0">
+                                                <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
+                                                <ComboBoxItem Content="По номеру" Tag="Number"/>
+                                            </ComboBox>
+                                            <TextBox x:Name="txtFunc1" Grid.Column="4" Height="26"
+                                         BorderBrush="#3333FF" VerticalContentAlignment="Center"
+                                         FontFamily="Consolas" Text="(p &amp; q) | (p &amp; !q)"
+                                         Margin="8,0,0,0"/>
+                                        </Grid>
+
+                                        <!-- Функция 2 -->
+                                        <Grid Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="100"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Функция 2:"
+                                           VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
+                                            <ComboBox x:Name="cmbInputType2" Grid.Column="1" Height="26"
+                                          BorderBrush="#3333FF" SelectedIndex="0">
+                                                <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
+                                                <ComboBoxItem Content="По номеру" Tag="Number"/>
+                                            </ComboBox>
+                                            <TextBox x:Name="txtFunc2" Grid.Column="4" Height="26"
+                                         BorderBrush="#3333FF" VerticalContentAlignment="Center"
+                                         FontFamily="Consolas" Text="p"
+                                         Margin="8,0,0,0"/>
+                                        </Grid>
+
+                                        <!-- Кнопки -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="Эквивалентны?" x:Name="btnCompare"
+                                        Style="{StaticResource AnimatedButton}"/>
+                                            <Button Content="▶ Пресет: (p∧q)∨(p∧¬q) = p"
+                                        Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Для режима «По номеру» введите num и укажите переменные через запятую в поле ввода (например: 3, p, q, r, num=11)."
+                                       FontSize="11" FontStyle="Italic" Foreground="#555"
+                                       Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Результат сравнения -->
+                                <Border Grid.Row="1" BorderBrush="#3333FF" BorderThickness="2"
+                            Background="#E6E6FA" CornerRadius="6" Padding="10" Margin="0,0,0,5">
+                                    <StackPanel>
+                                        <TextBlock Text="Результат сравнения:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Label x:Name="lblEquivIndicator" Width="22" Height="22"
+                                       Background="Gray" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="lblEquivAnswer" Text="— (нажмите «Эквивалентны?»)"
+                                           FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="lblCounterexample"
+                                       Text="" FontFamily="Consolas" FontSize="13"
+                                       Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Таблицы истинности обеих функций -->
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" BorderBrush="#3333FF" BorderThickness="1"
+                                Background="White" Padding="6" CornerRadius="6"
+                                Margin="0,0,3,0" Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Text="Функция 1 — таблица истинности:" FontSize="13"
+                                           FontWeight="Bold" Margin="0,0,0,4"/>
+                                            <DataGrid x:Name="dgTruthCompare1" AutoGenerateColumns="False"
+                                          CanUserAddRows="False" IsReadOnly="True"
+                                          MaxHeight="300" HeadersVisibility="Column"
+                                          BorderBrush="Transparent"
+                                          RowBackground="White" AlternatingRowBackground="#F0F8FF">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="t" Binding="{Binding Index}" Width="50"/>
+                                                    <DataGridTextColumn Header="Набор" Binding="{Binding AssignmentText}" Width="2*"/>
+                                                    <DataGridTextColumn Header="f₁" Binding="{Binding ValueText}" Width="*"/>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="1" BorderBrush="#3333FF" BorderThickness="1"
+                                Background="White" Padding="6" CornerRadius="6"
+                                Margin="3,0,0,0" Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Text="Функция 2 — таблица истинности:" FontSize="13"
+                                           FontWeight="Bold" Margin="0,0,0,4"/>
+                                            <DataGrid x:Name="dgTruthCompare2" AutoGenerateColumns="False"
+                                          CanUserAddRows="False" IsReadOnly="True"
+                                          MaxHeight="300" HeadersVisibility="Column"
+                                          BorderBrush="Transparent"
+                                          RowBackground="White" AlternatingRowBackground="#F0F8FF">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="t" Binding="{Binding Index}" Width="50"/>
+                                                    <DataGridTextColumn Header="Набор" Binding="{Binding AssignmentText}" Width="2*"/>
+                                                    <DataGridTextColumn Header="f₂" Binding="{Binding ValueText}" Width="*"/>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
