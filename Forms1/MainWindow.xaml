@@ -850,6 +850,10 @@
                                                     <TextBox x:Name="txtDnfNumber" Height="90" IsReadOnly="True"
                                                  TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock Text="Человеческим языком:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtDnfText" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblDnfCostNumber" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfNumber"
@@ -863,6 +867,10 @@
                                                 <StackPanel>
                                                     <TextBlock Text="КНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
                                                     <TextBox x:Name="txtCnfNumber" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock Text="Человеческим языком:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtСnfText" Height="90" IsReadOnly="True"
                                                  TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblCnfCostNumber" Text="Литералов: —   Дизъюнктов: —"
@@ -912,6 +920,10 @@
                                             <Button Grid.Column="2" Content="▶ Пресет (p∨q)→r"
                                         Margin="8,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnPresetFormula_Click"/>
                                         </Grid>
+                                        <TextBlock Text="Словестное представление" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="txtFormulaText" MinHeight="30" VerticalContentAlignment="Center"
+                                        TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14" IsReadOnly="True"
+                                        BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
 
                                         <!-- Пояснение операторов -->
                                         <TextBlock Text="Операции:" FontSize="12" FontWeight="Bold" Margin="0,8,0,2"/>
@@ -975,6 +987,10 @@
                                                     <TextBox x:Name="txtDnfFormula" Height="90" IsReadOnly="True"
                                                  TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock Text="Человеческим языком:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtDnfFormulaText" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblDnfCostFormula" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
                                                     <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfFormula"
@@ -988,6 +1004,10 @@
                                                 <StackPanel>
                                                     <TextBlock Text="КНФ (базис {¬, ∧, ∨}):" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
                                                     <TextBox x:Name="txtCnfFormula" Height="90" IsReadOnly="True"
+                                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                                 BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+                                                    <TextBlock Text="Человеческим языком:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                                    <TextBox x:Name="txtCnfFormulaText" Height="90" IsReadOnly="True"
                                                  TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblCnfCostFormula" Text="Литералов: —   Дизъюнктов: —"
@@ -1011,95 +1031,107 @@
 
                         <TabItem Header="Сравнение">
                             <Grid Margin="6">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
 
-                                <!-- Ввод двух функций -->
-                                <Border Grid.Row="0" Style="{StaticResource SectionHeader}">
-                                    <StackPanel>
-                                        <TextBlock Text="Проверка эквивалентности двух функций"
+                                    <!-- Ввод двух функций -->
+                                    <Border Grid.Row="0" Style="{StaticResource SectionHeader}">
+                                        <StackPanel>
+                                            <TextBlock Text="Проверка эквивалентности двух функций"
                                        FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
 
-                                        <!-- Функция 1 -->
-                                        <Grid Margin="0,0,0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="100"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Функция 1:"
+                                            <!-- Функция 1 -->
+                                            <Grid Margin="0,0,0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="100"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="Функция 1:"
                                            VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
-                                            <ComboBox x:Name="cmbInputType1" Grid.Column="1" Height="26"
+                                                <ComboBox x:Name="cmbInputType1" Grid.Column="1" Height="26"
                                           BorderBrush="#3333FF" SelectedIndex="0">
-                                                <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
-                                                <ComboBoxItem Content="По номеру" Tag="Number"/>
-                                            </ComboBox>
-                                            <TextBox x:Name="txtFunc1" Grid.Column="4" Height="26"
+                                                    <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
+                                                    <ComboBoxItem Content="По номеру" Tag="Number"/>
+                                                </ComboBox>
+                                                <TextBox x:Name="txtFunc1" Grid.Column="4" Height="26"
                                          BorderBrush="#3333FF" VerticalContentAlignment="Center"
                                          FontFamily="Consolas" Text="(p &amp; q) | (p &amp; !q)"
                                          Margin="8,0,0,0"/>
-                                        </Grid>
+                                            </Grid>
 
-                                        <!-- Функция 2 -->
-                                        <Grid Margin="0,0,0,6">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="100"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Функция 2:"
+                                            <TextBlock Text="Словестное представление" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <TextBox x:Name="txtFormula1Text" MinHeight="30" VerticalContentAlignment="Center"
+                                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14" IsReadOnly="True"
+                                         BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+
+                                            <!-- Функция 2 -->
+                                            <Grid Margin="0,6,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="100"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="Функция 2:"
                                            VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
-                                            <ComboBox x:Name="cmbInputType2" Grid.Column="1" Height="26"
+                                                <ComboBox x:Name="cmbInputType2" Grid.Column="1" Height="26"
                                           BorderBrush="#3333FF" SelectedIndex="0">
-                                                <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
-                                                <ComboBoxItem Content="По номеру" Tag="Number"/>
-                                            </ComboBox>
-                                            <TextBox x:Name="txtFunc2" Grid.Column="4" Height="26"
+                                                    <ComboBoxItem Content="Формула" Tag="Formula" IsSelected="True"/>
+                                                    <ComboBoxItem Content="По номеру" Tag="Number"/>
+                                                </ComboBox>
+                                                <TextBox x:Name="txtFunc2" Grid.Column="4" Height="26"
                                          BorderBrush="#3333FF" VerticalContentAlignment="Center"
                                          FontFamily="Consolas" Text="p"
                                          Margin="8,0,0,0"/>
-                                        </Grid>
+                                            </Grid>
 
-                                        <!-- Кнопки -->
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Content="Эквивалентны?" x:Name="btnCompare"
+                                            <TextBlock Text="Словестное представление" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                                            <TextBox x:Name="txtFormula2Text" MinHeight="30" VerticalContentAlignment="Center"
+                                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14" IsReadOnly="True"
+                                         BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
+
+                                            <!-- Кнопки -->
+                                            <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                                <Button Content="Эквивалентны?" x:Name="btnCompare"
                                         Style="{StaticResource AnimatedButton}"  Click="BtnCompare_Click"/>
-                                            <Button Content="▶ Пресет: (p∧q)∨(p∧¬q) = p"
+                                                <Button Content="▶ Пресет: (p∧q)∨(p∧¬q) = p"
                                         Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnPresetCompare_Click"/>
-                                        </StackPanel>
+                                            </StackPanel>
 
-                                        <TextBlock Text="Для режима «По номеру» введите num и укажите переменные через запятую в поле ввода (например: 3, p, q, r, num=11)."
+                                            <TextBlock Text="Для режима «По номеру» введите num и укажите переменные через запятую в поле ввода (например: 3, p, q, r, num=11)."
                                        FontSize="11" FontStyle="Italic" Foreground="#555"
                                        Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- Результат сравнения -->
-                                <Border Grid.Row="1" BorderBrush="#3333FF" BorderThickness="2"
-                            Background="#E6E6FA" CornerRadius="6" Padding="10" Margin="0,0,0,5">
-                                    <StackPanel>
-                                        <TextBlock Text="Результат сравнения:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Label x:Name="lblEquivIndicator" Width="22" Height="22"
-                                       Background="Gray" Margin="0,0,10,0"/>
-                                            <TextBlock x:Name="lblEquivAnswer" Text="— (нажмите «Эквивалентны?»)"
-                                           FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock x:Name="lblCounterexample"
+                                    </Border>
+
+                                <ScrollViewer Height="230" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                <!-- Результат сравнения -->
+                                <Border BorderBrush="#3333FF" BorderThickness="2"
+                            Background="#E6E6FA" CornerRadius="6" Padding="10" Margin="0,0,0,5">
+                                        <StackPanel>
+                                            <TextBlock Text="Результат сравнения:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Label x:Name="lblEquivIndicator" Width="22" Height="22"
+                                       Background="Gray" Margin="0,0,10,0"/>
+                                                <TextBlock x:Name="lblEquivAnswer" Text="— (нажмите «Эквивалентны?»)"
+                                           FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="lblCounterexample"
                                        Text="" FontFamily="Consolas" FontSize="13"
                                        Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- Таблицы истинности обеих функций -->
-                                <Grid Grid.Row="2">
+                                        </StackPanel>
+                                    </Border>
+                                        
+                                    <!-- Таблицы истинности обеих функций -->
+                                <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
@@ -1113,7 +1145,7 @@
                                            FontWeight="Bold" Margin="0,0,0,4"/>
                                             <DataGrid x:Name="dgTruthCompare1" AutoGenerateColumns="False"
                                           CanUserAddRows="False" IsReadOnly="True"
-                                          MaxHeight="300" HeadersVisibility="Column"
+                                          MaxHeight="230" HeadersVisibility="Column"
                                           BorderBrush="Transparent"
                                           RowBackground="White" AlternatingRowBackground="#F0F8FF">
                                                 <DataGrid.Columns>
@@ -1133,7 +1165,7 @@
                                            FontWeight="Bold" Margin="0,0,0,4"/>
                                             <DataGrid x:Name="dgTruthCompare2" AutoGenerateColumns="False"
                                           CanUserAddRows="False" IsReadOnly="True"
-                                          MaxHeight="300" HeadersVisibility="Column"
+                                          MaxHeight="230" HeadersVisibility="Column"
                                           BorderBrush="Transparent"
                                           RowBackground="White" AlternatingRowBackground="#F0F8FF">
                                                 <DataGrid.Columns>
@@ -1145,7 +1177,10 @@
                                         </StackPanel>
                                     </Border>
                                 </Grid>
+                                    </StackPanel>
+                                </ScrollViewer>
                             </Grid>
+                                
                         </TabItem>
                     </TabControl>
                 </Grid>
