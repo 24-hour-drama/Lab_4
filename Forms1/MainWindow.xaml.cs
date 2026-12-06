@@ -655,6 +655,7 @@ namespace Forms1
             txtVarCount.Text = "3";
             txtFuncNumber.Text = "11";
             BtnBuildByNumber_Click(sender, e);
+            lblVarNames.Text = "timeIsOver, autoOffLight, dark";
         }
         private void BtnCopyDnfNumber_Click(object sender, RoutedEventArgs e)
         {
@@ -701,7 +702,7 @@ namespace Forms1
 
         private void BtnPresetFormula_Click(object sender, RoutedEventArgs e)
         {
-            txtFormula.Text = "(p | q) -> r";
+            txtFormula.Text = "( clickOff |  timeOver ) -> isOn";
             BtnEvaluateFormula_Click(sender, e);
         }
 
@@ -768,9 +769,9 @@ namespace Forms1
         private void BtnPresetCompare_Click(object sender, RoutedEventArgs e)
         {
             cmbInputType1.SelectedIndex = 0; // Формула
-            txtFunc1.Text = "(p & q) | (p & !q)";
+            txtFunc1.Text = "(isOn & colorIsWight) | (isOn & !colorIsWight)";
             cmbInputType2.SelectedIndex = 0;
-            txtFunc2.Text = "p";
+            txtFunc2.Text = "isOn";
             BtnCompare_Click(sender, e);
         }
         private BooleanFunction ParseFunctionFromUI(ComboBox typeCombo, string input, string label)

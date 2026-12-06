@@ -740,7 +740,7 @@
                     <Border Grid.Row="0" BorderBrush="#3333FF" BorderThickness="2"
                 Padding="5" Margin="0,0,0,10" Background="#E6E6FA"
                 Style="{StaticResource Card}">
-                        <TextBlock Text="Логические функции: таблица истинности, ДНФ и КНФ"
+                        <TextBlock Text="Логические функции: проверка, включен ли свет"
                        HorizontalAlignment="Center" FontSize="22" FontWeight="Bold"/>
                     </Border>
 
@@ -802,11 +802,13 @@
                                 <!-- Подсказка по переменным -->
                                 <Border Grid.Row="1" BorderBrush="#3333FF" BorderThickness="1"
                             Background="#F0F8FF" CornerRadius="6" Padding="6" Margin="0,0,0,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Имена переменных:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="lblVarNames" Text="p, q, r" FontFamily="Consolas"
+                                    <StackPanel Orientation="Vertical">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Имена переменных:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="lblVarNames" Text="timeIsOver, autoOffLight, dark" FontFamily="Consolas"
                                        FontSize="14" VerticalAlignment="Center"/>
-                                        <TextBlock Text="  (x₁ — старший бит; набор t = x₁x₂…xₙ)"
+                                        </StackPanel>
+                                        <TextBlock Text="(x₁ — старший бит; набор t = x₁x₂…xₙ)"
                                        FontStyle="Italic" Foreground="#555" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                     </StackPanel>
                                 </Border>
@@ -911,13 +913,13 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="txtFormula" Grid.Column="0" Text="(p | q) -> r"
+                                            <TextBox x:Name="txtFormula" Grid.Column="0" Text="( clickOff |  timeOver ) -> isOn"
                                          Height="30" BorderBrush="#3333FF" VerticalContentAlignment="Center"
                                          FontFamily="Consolas" FontSize="14"/>
                                             <Button Grid.Column="1" Content="Разобрать и вычислить"
                                         x:Name="btnEvaluateFormula" Margin="10,0,0,0"
                                         Style="{StaticResource AnimatedButton}" Click="BtnEvaluateFormula_Click"/>
-                                            <Button Grid.Column="2" Content="▶ Пресет (p∨q)→r"
+                                            <Button Grid.Column="2" Content="▶ Пресет (clickOff ∨ timeOver ) → isOn"
                                         Margin="8,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnPresetFormula_Click"/>
                                         </Grid>
                                         <TextBlock Text="Словестное представление" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -1061,7 +1063,7 @@
                                                 </ComboBox>
                                                 <TextBox x:Name="txtFunc1" Grid.Column="4" Height="26"
                                          BorderBrush="#3333FF" VerticalContentAlignment="Center"
-                                         FontFamily="Consolas" Text="(p &amp; q) | (p &amp; !q)"
+                                         FontFamily="Consolas" Text="(isOn &amp; colorIsWight) | (isOn &amp; !colorIsWight)"
                                          Margin="8,0,0,0"/>
                                             </Grid>
 
@@ -1088,7 +1090,7 @@
                                                 </ComboBox>
                                                 <TextBox x:Name="txtFunc2" Grid.Column="4" Height="26"
                                          BorderBrush="#3333FF" VerticalContentAlignment="Center"
-                                         FontFamily="Consolas" Text="p"
+                                         FontFamily="Consolas" Text="isOn"
                                          Margin="8,0,0,0"/>
                                             </Grid>
 
@@ -1101,7 +1103,7 @@
                                             <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
                                                 <Button Content="Эквивалентны?" x:Name="btnCompare"
                                         Style="{StaticResource AnimatedButton}"  Click="BtnCompare_Click"/>
-                                                <Button Content="▶ Пресет: (p∧q)∨(p∧¬q) = p"
+                                            <Button Content="▶ Пресет: ( isOn ∧ colorIsWight ) ∨ ( isOn ∧ ¬ colorIsWight ) = isOn"
                                         Margin="10,0,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnPresetCompare_Click"/>
                                             </StackPanel>
 
