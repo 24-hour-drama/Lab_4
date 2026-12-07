@@ -295,5 +295,6 @@ namespace Library.Lab4
             if (stack.Count != 1) throw new FormatException("Некорректное выражение.");
             return stack.Pop();
         }
+        
     }
 }

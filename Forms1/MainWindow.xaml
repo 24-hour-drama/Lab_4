@@ -738,10 +738,25 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0" BorderBrush="#3333FF" BorderThickness="2"
-                Padding="5" Margin="0,0,0,10" Background="#E6E6FA"
-                Style="{StaticResource Card}">
-                        <TextBlock Text="Логические функции: проверка, включен ли свет"
-                       HorizontalAlignment="Center" FontSize="22" FontWeight="Bold"/>
+                            Padding="5" Margin="0,0,0,10" Background="#E6E6FA"
+                            Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Логические функции: проверка, включен ли свет"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="22" FontWeight="Bold"/>
+                            <Button Grid.Column="1"
+                                    Content="❓ Справка"
+                                    Click="HelpLR4_Click"
+                                    Style="{StaticResource AnimatedButton}"
+                                    Margin="10,0,0,0"
+                                    Padding="12,6"/>
+                        </Grid>
                     </Border>
 
                     <TabControl Grid.Row="1"

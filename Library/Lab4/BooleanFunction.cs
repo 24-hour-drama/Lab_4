@@ -218,6 +218,84 @@ namespace Library.Lab4
             // Все строки совпали — функции эквивалентны
             return new EquivalenceResult(true, null, null);
         }
+        /// <summary>
+        /// Возвращает человекочитаемое строковое представление функции на русском языке.
+        /// </summary>
+        public string ToHumanString()
+        {
+            // Особые случаи
+            if (Values.All(v => !v))
+                return "Функция тождественно ложна (всегда 0)";
+            if (Values.All(v => v))
+                return "Функция тождественно истинна (всегда 1)";
+
+            // Формируем ДНФ в читаемом виде
+            var dnfHuman = ToDNFHuman();
+            return $"Функция истинна, когда: {dnfHuman}";
+        }
+
+        /// <summary>
+        /// Возвращает ДНФ в человекочитаемом виде.
+        /// </summary>
+        public string ToDNFHuman()
+        {
+            var terms = new List<string>();
+            int size = 1 << VariableCount;
+
+            for (int t = 0; t < size; t++)
+            {
+                if (!Values[t]) continue;
+
+                var literals = new List<string>();
+                for (int i = 0; i < VariableCount; i++)
+                {
+                    bool bit = (t & (1 << (VariableCount - 1 - i))) != 0;
+                    // При bit = true — переменная, при false — её отрицание
+                    literals.Add(bit ? VariableNames[i] : $"не {VariableNames[i]}");
+                }
+
+                // Конъюнкт: "p и не q и r"
+                string term = string.Join(" и ", literals);
+                terms.Add($"({term})");
+            }
+
+            // Дизъюнкция конъюнктов: "(p и q) или (не p и r)"
+            return string.Join(" или ", terms);
+        }
+
+        /// <summary>
+        /// Возвращает КНФ в человекочитаемом виде.
+        /// </summary>
+        public string ToCNFHuman()
+        {
+            // Особые случаи
+            if (Values.All(v => v))
+                return "Функция тождественно истинна (всегда 1)";
+            if (Values.All(v => !v))
+                return "Функция тождественно ложна (всегда 0)";
+
+            var clauses = new List<string>();
+            int size = 1 << VariableCount;
+
+            for (int t = 0; t < size; t++)
+            {
+                if (Values[t]) continue;
+
+                var literals = new List<string>();
+                for (int i = 0; i < VariableCount; i++)
+                {
+                    bool bit = (t & (1 << (VariableCount - 1 - i))) != 0;
+                    // В КНФ: при bit = true — отрицание, при false — переменная
+                    literals.Add(bit ? $"не {VariableNames[i]}" : VariableNames[i]);
+                }
+
+                // Дизъюнкт: "p или не q или r"
+                string clause = string.Join(" или ", literals);
+                clauses.Add($"({clause})");
+            }
+            // Конъюнкция дизъюнктов: "(p или q) и (не p или не r)"
+            return string.Join(" и ", clauses);
+        }
     }
 
     /// <summary>
@@ -249,6 +327,31 @@ namespace Library.Lab4
             CounterexampleIndex = counterexampleIndex;
             CounterexampleAssignment = counterexampleAssignment;
         }
+
+        /// <summary>
+        /// Возвращает человекочитаемое описание результата проверки эквивалентности.
+        /// </summary>
+        public string ToHumanString(string[] variableNames)
+        {
+            if (AreEquivalent)
+            {
+                return "Функции эквивалентны — их таблицы истинности совпадают на всех наборах значений. Контр-слова не существует.";
+            }
+            else
+            {
+                var assignment = CounterexampleAssignment;
+                var parts = new List<string>();
+                for (int i = 0; i < variableNames.Length; i++)
+                {
+                    parts.Add($"{variableNames[i]} = {(assignment[i] ? "1 (истина)" : "0 (ложь)")}");
+                }
+                string assignmentText = string.Join(", ", parts);
+                return $"Функции не эквивалентны. Контр-слово (первый различающий набор): t = {CounterexampleIndex}, {assignmentText}. На этом наборе функции принимают разные значения.";
+            }
+        }
+
+
     }
+
 }
 

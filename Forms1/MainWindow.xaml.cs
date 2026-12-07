@@ -617,6 +617,129 @@ namespace Forms1
 
         /* =================================== Лаб 4 ====================================*/
 
+        /// <summary>
+        /// Обработчик кнопки «Справка» на вкладке «Логические функции».
+        /// </summary>
+        private void HelpLR4_Click(object sender, RoutedEventArgs e)
+        {
+            string helpText =
+                "📘 СПРАВКА: Вкладка «Логические функции»\n\n" +
+
+                "ЭТА ВКЛАДКА — часть экосистемы «Умного ночника». " +
+                "Она позволяет формально проанализировать условия ветвлений из прошивки " +
+                "как булевы функции и доказать их эквивалентность.\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "Инструкция к вкладке: «ПО НОМЕРУ»\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "1. Введите число переменных n (от 0 до 10).\n" +
+                "2. Введите номер функции num (неотрицательное целое).\n" +
+                "3. Нажмите «Построить».\n\n" +
+
+                "Что произойдёт:\n" +
+                "• Номер num переводится в двоичную запись длиной 2ⁿ бит.\n" +
+                "• t-й бит задаёт значение функции f(t) на наборе с номером t.\n" +
+                "• Строится таблица истинности, ДНФ и КНФ в базисе {¬, ∧, ∨}.\n" +
+                "• Под каждой формулой появляется её словесное описание.\n\n" +
+
+                "Совет: нажмите «▶ Пресет n=3, num=11» — увидите готовый пример " +
+                "с предметными переменными ночника (timeIsOver, autoOffLight, dark).\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "Инструкция к вкладке: «ПО ФОРМУЛЕ»\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "1. Введите формулу в поле ввода. Поддерживаются операции:\n" +
+                "   ! / not    — отрицание (¬)\n" +
+                "   & / and    — конъюнкция (И, ∧)\n" +
+                "   | / or     — дизъюнкция (ИЛИ, ∨)\n" +
+                "   ^          — XOR (сложение по модулю 2)\n" +
+                "   ->         — импликация (→)\n" +
+                "   =          — эквивалентность (↔)\n\n" +
+
+                "2. Нажмите «Разобрать и вычислить».\n\n" +
+
+                "Что произойдёт:\n" +
+                "• Формула разбивается на лексемы (лексер).\n" +
+                "• Строится обратная польская запись (сортировочная станция).\n" +
+                "• Формула вычисляется на всех 2ⁿ наборах переменных.\n" +
+                "• Расширенные операции (^, ->, =) автоматически разворачиваются " +
+                "в базис {¬, ∧, ∨}.\n" +
+                "• Выводятся таблица истинности, ДНФ, КНФ и словесное описание.\n\n" +
+
+                "Пример формулы: (clickOff | timeOver) -> !isOn\n" +
+                "Смысл: «если нажали выключение или истёк таймер — свет выключен».\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "Инструкция к вкладке: «СРАВНЕНИЕ»\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "1. Для Функции 1 выберите режим («Формула» или «По номеру») " +
+                "и введите выражение.\n" +
+                "2. Сделайте то же самое для Функции 2.\n" +
+                "3. Нажмите «Эквивалентны?».\n\n" +
+
+                "Что произойдёт:\n" +
+                "• Обе функции приводятся к общему набору переменных.\n" +
+                "• Сравниваются таблицы истинности построчно.\n" +
+                "• Если функции совпадают — загорается зелёный индикатор.\n" +
+                "• Если различаются — красный индикатор и контр-слово " +
+                "(первый набор, на котором значения не совпали).\n\n" +
+
+                "Главная задача ТЗ: привести две записи одного условия " +
+                "(например, исходную и упрощённую) и доказать их эквивалентность.\n\n" +
+
+                "Пример: (isOn & colorIsWhite) | (isOn & !colorIsWhite) = isOn\n" +
+                "Смысл: «цвет не важен — достаточно, чтобы свет был включён».\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "ЧТО ОЗНАЧАЮТ ИНДИКАТОРЫ\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "Зелёный — условие выполнено.\n" +
+                "Красный — условие нарушено или есть ошибка.\n" +
+                "Серый — ожидание проверки.\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "ФОРМАЛЬНЫЕ ПОНЯТИЯ\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "• ДНФ — дизъюнктивная нормальная форма (дизъюнкция конъюнктов).\n" +
+                "• КНФ — конъюнктивная нормальная форма (конъюнкция дизъюнктов).\n" +
+                "• Литерал — переменная или её отрицание.\n" +
+                "• Стоимость — число литералов и конъюнктов/дизъюнктов в формуле.\n" +
+                "• Контр-слово — набор переменных, на котором две функции " +
+                "дают разные значения (доказательство неэквивалентности).\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "ЛЕГЕНДА НОЧНИКА\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "Условия ветвлений из прошивки формализуются как булевы функции:\n" +
+                "• isOn — свет включён\n" +
+                "• colorIsWhite — выбран «тёплый» цвет\n" +
+                "• clickOff — нажата кнопка выключения\n" +
+                "• timeOver — истёк таймер\n" +
+                "• timeIsOver, autoOffLight, dark — флаги состояния\n\n" +
+
+                "═══════════════════════════════════════\n" +
+                "СЛОЖНОСТЬ\n" +
+                "═══════════════════════════════════════\n\n" +
+
+                "Построение таблицы истинности имеет сложность O(2ⁿ). " +
+                "При n ≥ 15 построение может занять значительное время.";
+
+            MessageBox.Show(helpText, "Справка по вкладке «Логические функции»",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        /// <summary>
+        /// Обработчик кнопки «Построить» на вкладке «По номеру».
+        /// Число переменных и номер функции, после чего была построена таблица истинности, ДНФ и КНФ.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnBuildByNumber_Click(object sender, EventArgs e)
         {
             try
@@ -643,6 +766,9 @@ namespace Forms1
 
                 lblComplexityNumber.Text = $"Сложность построения таблицы истинности — O(2ⁿ). " +
                     $"При n = {n} построено {1 << n} наборов.";
+
+                txtDnfText.Text = func.ToDNFHuman();
+                txtСnfText.Text = func.ToCNFHuman();
             }
             catch (Exception ex)
             {
@@ -650,24 +776,66 @@ namespace Forms1
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+
+        /// <summary>
+        /// Обработчик кнопки пресета «n=3, num=11».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnPresetNumber_Click(object sender, RoutedEventArgs e)
         {
             txtVarCount.Text = "3";
             txtFuncNumber.Text = "11";
-            BtnBuildByNumber_Click(sender, e);
-            lblVarNames.Text = "timeIsOver, autoOffLight, dark";
+
+            
+            string[] varNames = { "timeIsOver", "autoOffLight", "dark" };
+            lblVarNames.Text = string.Join(", ", varNames);
+
+            if (!int.TryParse(txtVarCount.Text, out int n) ||
+                !BigInteger.TryParse(txtFuncNumber.Text, out BigInteger num))
+                return;
+
+            var func = BooleanFunction.FromNumber(n, num, varNames);
+            DisplayTruthTable(dgTruthNumber, func);
+            DisplayDnfCnf(func, txtDnfNumber, txtCnfNumber, lblDnfCostNumber, lblCnfCostNumber);
+
+            
+            txtDnfText.Text = func.ToDNFHuman();
+            txtСnfText.Text = func.ToCNFHuman();
+
+            lblComplexityNumber.Text = $"Сложность построения таблицы истинности — O(2ⁿ). " +
+                $"При n = {n} построено {1 << n} наборов.";
         }
+
+        /// <summary>
+        /// Обработчик кнопки копирования ДНФ в буфер обмена на вкладке «По номеру».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnCopyDnfNumber_Click(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtDnfNumber.Text))
                 Clipboard.SetText(txtDnfNumber.Text);
         }
+
+        /// <summary>
+        /// Обработчик кнопки копирования КНФ в буфер обмена на вкладке «По номеру».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnCopyCnfNumber_Click(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtCnfNumber.Text))
                 Clipboard.SetText(txtCnfNumber.Text);
         }
-        
+
+
+        /// <summary>
+        /// Обработчик кнопки «Разобрать и вычислить» на вкладке «По формуле».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnEvaluateFormula_Click(object sender, RoutedEventArgs e)
         {
             lblFormulaError.Text = "";
@@ -688,6 +856,10 @@ namespace Forms1
 
                 lblComplexityFormula.Text = $"Сложность — O(2ⁿ), где n = {func.VariableCount} " +
                     $"— число переменных формулы. Построено {1 << func.VariableCount} наборов.";
+
+                txtFormulaText.Text = func.ToHumanString();
+                txtDnfFormulaText.Text = func.ToDNFHuman();
+                txtCnfFormulaText.Text = func.ToCNFHuman();
             }
             catch (FormatException ex)
             {
@@ -700,44 +872,69 @@ namespace Forms1
 
         }
 
+
+        /// <summary>
+        /// Обработчик кнопки пресета формулы.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnPresetFormula_Click(object sender, RoutedEventArgs e)
         {
-            txtFormula.Text = "( clickOff |  timeOver ) -> isOn";
+            txtFormula.Text = "( clickOff | timeOver ) -> !isOn";
             BtnEvaluateFormula_Click(sender, e);
         }
 
+
+        /// <summary>
+        /// Обработчик кнопки копирования ДНФ в буфер обмена на вкладке «По формуле».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnCopyDnfFormula_Click(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtDnfFormula.Text))
                 Clipboard.SetText(txtDnfFormula.Text);
         }
 
+        /// <summary>
+        /// Обработчик кнопки копирования КНФ в буфер обмена на вкладке «По формуле».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnCopyCnfFormula_Click(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtCnfFormula.Text))
                 Clipboard.SetText(txtCnfFormula.Text);
         }
 
+
+        /// <summary>
+        /// Обработчик кнопки «Эквивалентны?» на вкладке «Сравнение».
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnCompare_Click(object sender, RoutedEventArgs e)
         {
             lblEquivIndicator.Background = System.Windows.Media.Brushes.Gray;
             lblEquivAnswer.Text = "— вычисление...";
             lblCounterexample.Text = "";
+            txtFormula1Text.Text = "";
+            txtFormula2Text.Text = "";
             try
             {
                 var f1 = ParseFunctionFromUI(cmbInputType1, txtFunc1.Text.Trim(), "Функция 1");
                 var f2 = ParseFunctionFromUI(cmbInputType2, txtFunc2.Text.Trim(), "Функция 2");
 
-                // Приводим к общему набору переменных (объединение)
+
+                txtFormula1Text.Text = f1.ToHumanString();
+                txtFormula2Text.Text = f2.ToHumanString();
+
                 var commonVars = UnionVariables(f1.VariableNames, f2.VariableNames);
                 f1 = AlignVariables(f1, commonVars);
                 f2 = AlignVariables(f2, commonVars);
-
                 var result = f1.CheckEquivalence(f2);
-
                 DisplayTruthTable(dgTruthCompare1, f1);
                 DisplayTruthTable(dgTruthCompare2, f2);
-
                 if (result.AreEquivalent)
                 {
                     lblEquivIndicator.Background = System.Windows.Media.Brushes.LimeGreen;
@@ -748,7 +945,6 @@ namespace Forms1
                 {
                     lblEquivIndicator.Background = System.Windows.Media.Brushes.Red;
                     lblEquivAnswer.Text = "Функции НЕ эквивалентны ✗";
-                    // Формируем контр-слово
                     string counter = "Первый различающий набор (контр-слово): t = " + result.CounterexampleIndex + ", ";
                     for (int i = 0; i < commonVars.Length; i++)
                     {
@@ -766,14 +962,28 @@ namespace Forms1
             }
         }
 
+        /// <summary>
+        /// Обработчик кнопки пресета сравнения.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnPresetCompare_Click(object sender, RoutedEventArgs e)
         {
-            cmbInputType1.SelectedIndex = 0; // Формула
+            cmbInputType1.SelectedIndex = 0;
             txtFunc1.Text = "(isOn & colorIsWight) | (isOn & !colorIsWight)";
             cmbInputType2.SelectedIndex = 0;
             txtFunc2.Text = "isOn";
             BtnCompare_Click(sender, e);
         }
+
+        /// <summary>
+        /// Парсит функцию из элементов управления интерфейса в зависимости от выбранного режима.
+        /// </summary>
+        /// <param name="typeCombo"></param>
+        /// <param name="input"></param>
+        /// <param name="label"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
         private BooleanFunction ParseFunctionFromUI(ComboBox typeCombo, string input, string label)
         {
             string mode = (typeCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? "Formula";
@@ -789,7 +999,13 @@ namespace Forms1
                 return ParseNumberModeInput(input, label);
             }
         }
-
+        /// <summary>
+        /// Парсит ввод в режиме «По номеру» из текстовой строки.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="label"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
         private BooleanFunction ParseNumberModeInput(string input, string label)
         {
             if (string.IsNullOrWhiteSpace(input))
@@ -871,9 +1087,7 @@ namespace Forms1
             return set.ToArray();
         }
 
-        /// <summary>
-        /// Перестраивает функцию под новый порядок переменных.
-        /// </summary>
+       
         /// <summary>
         /// Перестраивает функцию под новый порядок переменных.
         /// </summary>
