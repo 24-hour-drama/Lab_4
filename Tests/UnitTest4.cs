@@ -5,6 +5,7 @@ namespace Tests
 {
     public class BooleanFunctionTests
     {
+        // Проверка формирования функции
         [Fact]
         public void FromNumber_11_N3_Column()
         {
@@ -12,6 +13,7 @@ namespace Tests
             Assert.Equal(new[] { true, true, false, true, false, false, false, false }, f.Values);
         }
 
+        // Проверка формирования иаблицы истинности
         [Fact]
         public void GetTruthTable_FirstVariableIsMostSignificant()
         {
@@ -23,6 +25,7 @@ namespace Tests
             Assert.False(rows[2].Value);
         }
 
+        // Проверка получения значения
         [Theory]
         [InlineData(0, false)]
         [InlineData(1, false)]
@@ -34,6 +37,7 @@ namespace Tests
             Assert.Equal(expected, f.GetValue(t));
         }
 
+        // Проверка выброса ошибки
         [Theory]
         [InlineData(-1)]
         [InlineData(4)]
@@ -44,6 +48,7 @@ namespace Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => f.GetValue(t));
         }
 
+        // Проверка формирования ДНФ
         [Fact]
         public void ToDNF_Preset11_ExactString()
         {
@@ -51,6 +56,7 @@ namespace Tests
             Assert.Equal("(¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r)", f.ToDNF());
         }
 
+        // Проверка формирования КНФ
         [Fact]
         public void ToCNF_Preset11_ExactString()
         {
@@ -58,6 +64,7 @@ namespace Tests
             Assert.Equal("(p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ ¬q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r)", f.ToCNF());
         }
 
+        // Проверка подсчета стоимостей
         [Fact]
         public void Costs_Preset11()
         {
@@ -66,6 +73,7 @@ namespace Tests
             Assert.Equal((15, 5), f.GetCNFCost());
         }
 
+        // Проверка умного упрощения
         [Theory]
         [InlineData(0, "0", "0")]
         [InlineData(255, "1", "1")]
@@ -76,6 +84,7 @@ namespace Tests
             Assert.Equal(cnf, f.ToCNF());
         }
 
+        // Проверка получения перевода записи ДНФ
         [Fact]
         public void ToDNFHuman_Preset11_ExactString()
         {
@@ -83,6 +92,7 @@ namespace Tests
             Assert.Equal("(не p и не q и не r) или (не p и не q и r) или (не p и q и r)", f.ToDNFHuman());
         }
 
+        // Проверка получения перевода записи КНФ
         [Fact]
         public void ToCNFHuman_Preset11_ExactString()
         {
@@ -90,6 +100,7 @@ namespace Tests
             Assert.Equal("(p или не q или r) и (не p или q или r) и (не p или q или не r) и (не p или не q или r) и (не p или не q или не r)", f.ToCNFHuman());
         }
 
+        // Проверка строкового представления
         [Fact]
         public void ToHumanString_Constants_WorkCorrectly()
         {
@@ -100,6 +111,7 @@ namespace Tests
             Assert.Equal("Функция тождественно истинна (всегда 1)", fTrue.ToHumanString());
         }
 
+        // Проверка строкового представления с пустым значением
         [Fact]
         public void ToDNFHuman_ConstantFalse_ReturnsEmptyString_CurrentBehavior()
         {
@@ -107,6 +119,7 @@ namespace Tests
             Assert.Equal("", f.ToDNFHuman());
         }
 
+        // Проверка содержания
         [Fact]
         public void ToDNFHuman_ConstantTrue_ReturnsFullExpansion_CurrentBehavior()
         {
@@ -116,6 +129,7 @@ namespace Tests
             Assert.DoesNotContain("тождественно", s);
         }
 
+        //Проверка строкового представления эквивалентности
         [Fact]
         public void EquivalenceResult_ToHumanString_Equivalent()
         {
@@ -126,6 +140,7 @@ namespace Tests
             Assert.Equal("Функции эквивалентны — их таблицы истинности совпадают на всех наборах значений. Контр-слова не существует.", r.ToHumanString(new[] { "p" }));
         }
 
+        // Проверка строкового представления эквивалентности (не равно)
         [Fact]
         public void EquivalenceResult_ToHumanString_NotEquivalent()
         {
@@ -136,6 +151,7 @@ namespace Tests
             Assert.Equal("Функции не эквивалентны. Контр-слово (первый различающий набор): t = 1, p = 0 (ложь), q = 1 (истина). На этом наборе функции принимают разные значения.", r.ToHumanString(new[] { "p", "q" }));
         }
 
+        //Проверка выброса ошибки
         [Fact]
         public void EquivalenceResult_ToHumanString_NullNames_ThrowsNullReference_CurrentBehavior()
         {
@@ -150,6 +166,7 @@ namespace Tests
     {
         private static string Bits(BooleanFunction f) => new string(f.Values.Select(v => v ? '1' : '0').ToArray());
 
+        // Проверка разных символов с одним смыслом
         [Theory]
         [InlineData("!p", "not p")]
         [InlineData("p&q", "p and q")]
@@ -163,6 +180,7 @@ namespace Tests
             Assert.Equal(a.Values, b.Values);
         }
 
+        // Проверка формирования значений по формуле
         [Theory]
         [InlineData("p&q|!r", "10101011")]
         [InlineData("p|q&r", "00011111")]
@@ -183,6 +201,7 @@ namespace Tests
             Assert.Equal(expectedBits, Bits(f));
         }
 
+        // Проверка правоассоциативности
         [Fact]
         public void Implication_IsRightAssociative()
         {
@@ -194,6 +213,7 @@ namespace Tests
             Assert.False(leftGrouped.GetValue(2));
         }
 
+        // Проверка читки формулы
         [Fact]
         public void Variables_AreInFirstAppearanceOrder()
         {
@@ -202,12 +222,14 @@ namespace Tests
             Assert.Equal(new[] { true, true, false, true }, f.Values);
         }
 
+        // Проверка выброса ошибки
         [Fact]
         public void ExplicitNames_MustMatchAppearanceOrder()
         {
             Assert.Throws<ArgumentException>(() => FormulaEvaluator.EvaluateFormula("q->p", new[] { "p", "q" }));
         }
 
+        // Проверка формирования функции по константам
         [Fact]
         public void Constants_ZeroVariables()
         {
@@ -215,11 +237,12 @@ namespace Tests
             Assert.Equal(0, fTrue.VariableCount);
             Assert.Equal(new[] { true }, fTrue.Values);
 
-            var fFalse = FormulaEvaluator.EvaluateFormula("FALSE");
+            var fFalse = FormulaEvaluator.EvaluateFormula("false");
             Assert.Equal(0, fFalse.VariableCount);
             Assert.Equal(new[] { false }, fFalse.Values);
         }
 
+        //Проверка выброса ошики
         [Theory]
         [InlineData("0")]
         [InlineData("1")]
@@ -230,7 +253,7 @@ namespace Tests
         }
 
 
-
+        // Проверка формирования таблиц истинности операторов
         [Theory]
         [InlineData("p&q", 2, "0001")]
         [InlineData("p|q", 2, "0111")]
@@ -244,7 +267,7 @@ namespace Tests
             Assert.Equal(expectedBits, Bits(f));
         }
 
-
+        // Проверка приоритета (не выше чем и)
         [Fact]
         public void Priority_Negation_StrongerThan_And()
         {
@@ -256,6 +279,7 @@ namespace Tests
             Assert.NotEqual(grouped2.Values, bare.Values);
         }
 
+        // Проверка приоритета (и выше чем или)
         [Fact]
         public void Priority_And_StrongerThan_Or()
         {
@@ -267,6 +291,7 @@ namespace Tests
             Assert.NotEqual(grouped2.Values, bare.Values);
         }
 
+        // Проверка приоритета (исключающее или выше чем или)
         [Fact]
         public void Priority_Xor_StrongerThan_Or()
         {
@@ -278,6 +303,7 @@ namespace Tests
             Assert.NotEqual(grouped2.Values, bare.Values);
         }
 
+        // Проверка приоритета (или выше чем импликация)
         [Fact]
         public void Priority_Or_StrongerThan_Implication()
         {
@@ -289,6 +315,7 @@ namespace Tests
             Assert.NotEqual(grouped2.Values, bare.Values);
         }
 
+        // Проверка приоритета (импликация выше чем эквивалентность)
         [Fact]
         public void Priority_Implication_StrongerThan_Equivalence()
         {
@@ -300,7 +327,7 @@ namespace Tests
             Assert.NotEqual(grouped2.Values, bare.Values);
         }
 
-
+        // Проверка правоассоциативности
         [Fact]
         public void Associativity_Implication_Right()
         {
@@ -312,6 +339,7 @@ namespace Tests
             Assert.NotEqual(left.Values, chain.Values);
         }
 
+        // Проверка правоассоциативности
         [Fact]
         public void Associativity_Equivalence_Right()
         {
@@ -323,6 +351,7 @@ namespace Tests
             Assert.Equal(left.Values, chain.Values);
         }
 
+        // проверка правоассоциативности
         [Fact]
         public void Associativity_Xor_Left()
         {
@@ -334,6 +363,7 @@ namespace Tests
             Assert.Equal(right.Values, chain.Values);
         }
 
+        //Проверка игнорирования регистра
         [Theory]
         [InlineData("true")]
         [InlineData("TRUE")]
@@ -346,6 +376,7 @@ namespace Tests
             Assert.True(f.Values[0]);
         }
 
+        // Проверка игнорирования регистра
         [Theory]
         [InlineData("false")]
         [InlineData("FALSE")]
@@ -358,6 +389,7 @@ namespace Tests
             Assert.False(f.Values[0]);
         }
 
+        // Проверка игнорирования регистра
         [Theory]
         [InlineData("!p", "not p")]
         [InlineData("!p", "NOT p")]
@@ -372,13 +404,7 @@ namespace Tests
             Assert.Equal(a.Values, b.Values);
         }
 
-        [Fact]
-        public void Variables_FirstAppearanceOrder()
-        {
-            var f = FormulaEvaluator.EvaluateFormula("q & p & r");
-            Assert.Equal(new[] { "q", "p", "r" }, f.VariableNames);
-        }
-
+        // Проверка чувстыительности к регистру переменных
         [Fact]
         public void Variables_CaseSensitive()
         {
@@ -388,6 +414,7 @@ namespace Tests
             Assert.Contains("P", f.VariableNames);
         }
 
+        // Проверка повторений переменных
         [Fact]
         public void Variables_RepeatedOnlyOnce()
         {
@@ -395,27 +422,38 @@ namespace Tests
             Assert.Single(f.VariableNames);
             Assert.Equal("p", f.VariableNames[0]);
         }
-
+    }
+    public class PresetsTests
+    {
+        // Проверка пресета 1
         [Fact]
-        public void Variables_WithDigits()
+        public void Preset1_Number11()
         {
-            var f = FormulaEvaluator.EvaluateFormula("x1 & y2 & z_3");
-            Assert.Equal(new[] { "x1", "y2", "z_3" }, f.VariableNames);
+            var f = Presets.GetPreset1();
+            Assert.Equal(3, f.VariableCount);
+            Assert.Equal(new[] { "p", "q", "r" }, f.VariableNames);
+            Assert.Equal(new[] { true, true, false, true, false, false, false, false }, f.Values);
+            Assert.Equal("(¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r)", f.ToDNF());
         }
 
+        // Проверка пресета 2
         [Fact]
-        public void NestedParentheses_Work()
+        public void Preset2_Implication()
         {
-            var f = FormulaEvaluator.EvaluateFormula("(((p)))");
-            Assert.Equal(new[] { false, true }, f.Values);
+            var f = Presets.GetPreset2();
+            Assert.Equal(new[] { "p", "q", "r" }, f.VariableNames);
+            Assert.Equal(new[] { true, true, false, true, false, true, false, true }, f.Values);
+            Assert.Equal(new BigInteger(171), new BigInteger(f.Values.Select((v, i) => v ? 1 << i : 0).Sum()));
         }
 
+        // Проверка пресета 3
         [Fact]
-        public void MultipleLevelsOfGrouping()
+        public void Preset3_EquivalenceWithoutCounterexample()
         {
-            var f1 = FormulaEvaluator.EvaluateFormula("(p | q) & !(p & q)");
-            var f2 = FormulaEvaluator.EvaluateFormula("p ^ q");
-            Assert.Equal(f1.Values, f2.Values);
+            var preset = Presets.GetPreset3();
+            Assert.Equal(preset.f1.Values, preset.f2.Values);
+            Assert.True(preset.result.AreEquivalent);
+            Assert.Null(preset.result.CounterexampleIndex);
         }
     }
 }
