@@ -1,6 +1,7 @@
 ﻿using Library;
-using Library.Lab3;
 using Library.Lab2;
+using Library.Lab3;
+using Library.Lab4;
 using System;
 using Xunit;
 
@@ -108,7 +109,7 @@ namespace Tests
             }
             Assert.Equal(0, trace[^1]);
         }
-        
+
         // Проверка счетчика элементов больше порога
         [Theory]
         [InlineData(new[] { 2 }, 1, 1)]
@@ -246,5 +247,4 @@ namespace Tests
             Assert.False(service.CheckPostcondition());
         }
     }
-
 }
