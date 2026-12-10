@@ -891,7 +891,7 @@ namespace Forms1
         /// <param name="e"></param>
         private void BtnPresetFormula_Click(object sender, RoutedEventArgs e)
         {
-            txtFormula.Text = "( clickOff | timeOver ) -> !isOn";
+            txtFormula.Text = "( !clickOff & !timeOver ) & isOn";
             BtnEvaluateFormula_Click(sender, e);
         }
 

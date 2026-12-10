@@ -873,7 +873,7 @@
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblDnfCostNumber" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
-                                                    <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfNumber"
+                                                    <Button Content="Скопировать ДНФ" x:Name="btnCopyDnfNumber"
                                                 Margin="0,6,0,0" Style="{StaticResource AnimatedButton}" Click="BtnCopyDnfNumber_Click"/>
                                                 </StackPanel>
                                             </Border>
@@ -892,7 +892,7 @@
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblCnfCostNumber" Text="Литералов: —   Дизъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
-                                                    <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfNumber"
+                                                    <Button Content="Скопировать КНФ" x:Name="btnCopyCnfNumber"
                                                 Margin="0,6,0,0" Style="{StaticResource AnimatedButton}" Click="BtnCopyCnfNumber_Click"/>
                                                 </StackPanel>
                                             </Border>
@@ -928,13 +928,13 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="txtFormula" Grid.Column="0" Text="( clickOff |  timeOver ) -> isOn"
+                                            <TextBox x:Name="txtFormula" Grid.Column="0" Text="( !clickOff &amp; !timeOver ) &amp; isOn"
                                          Height="30" BorderBrush="#3333FF" VerticalContentAlignment="Center"
                                          FontFamily="Consolas" FontSize="14"/>
                                             <Button Grid.Column="1" Content="Разобрать и вычислить"
                                         x:Name="btnEvaluateFormula" Margin="10,0,0,0"
                                         Style="{StaticResource AnimatedButton}" Click="BtnEvaluateFormula_Click"/>
-                                            <Button Grid.Column="2" Content="▶ Пресет (clickOff ∨ timeOver ) → isOn"
+                                            <Button Grid.Column="2" Content="▶ Пресет (!clickOff ∧ !timeOver ) ∧ isOn"
                                         Margin="8,0,0,0" Style="{StaticResource AnimatedButton}" Click="BtnPresetFormula_Click"/>
                                         </Grid>
                                         <TextBlock Text="Словестное представление" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -1010,7 +1010,7 @@
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblDnfCostFormula" Text="Литералов: —   Конъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
-                                                    <Button Content="📋 Скопировать ДНФ" x:Name="btnCopyDnfFormula"
+                                                    <Button Content="Скопировать ДНФ" x:Name="btnCopyDnfFormula"
                                                 Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnCopyDnfFormula_Click"/>
                                                 </StackPanel>
                                             </Border>
@@ -1029,7 +1029,7 @@
                                                  BorderBrush="#3333FF" Background="White" FontFamily="Consolas"/>
                                                     <TextBlock x:Name="lblCnfCostFormula" Text="Литералов: —   Дизъюнктов: —"
                                                    FontSize="12" Margin="0,4,0,0"/>
-                                                    <Button Content="📋 Скопировать КНФ" x:Name="btnCopyCnfFormula"
+                                                    <Button Content="Скопировать КНФ" x:Name="btnCopyCnfFormula"
                                                 Margin="0,6,0,0" Style="{StaticResource AnimatedButton}"  Click="BtnCopyCnfFormula_Click"/>
                                                 </StackPanel>
                                             </Border>
